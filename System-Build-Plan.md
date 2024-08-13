@@ -69,9 +69,6 @@ The following page will lay out our detailed plan for how we will set up a cloud
 
 
 
-
-
-
-
+[Our Diagram:](https://github.com/annabellawu/COSC55/blob/80b31d6391aab0fb4798d0201e4c9c48210d6638/COSC%2055_%20Milestone%202.drawio)
 
 ![COSC 55_ Milestone 2](https://github.com/user-attachments/assets/cd156eb6-7ca5-40b8-8409-a56d4ea13c66)
