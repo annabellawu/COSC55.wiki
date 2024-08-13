@@ -66,3 +66,12 @@ The following page will lay out our detailed plan for how we will set up a cloud
   * Create Customer Master Keys (CMK) in KMS for encrypting data in S3 buckets and EC2 instance
   * We will use symmetric keys to encrypt our information
   * We will ensure that only specific IAM users can encrypt and decrypt information by controlling access to the KMS keys created
+
+
+
+
+
+
+
+
+![COSC 55_ Milestone 2](https://github.com/user-attachments/assets/cd156eb6-7ca5-40b8-8409-a56d4ea13c66)
