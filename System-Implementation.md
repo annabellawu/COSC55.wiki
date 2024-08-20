@@ -1,0 +1,49 @@
+Following the plan laid out in Milestone 2: System Build Plan, we will be deploying and testing the functionality of a cloud environment for our organization
+
+# Deployment
+
+### AMI Template Configuration
+- We were able to successfully set up a public webpage hosted by the ubuntu AMI rather than the redhat one. This is what the public webpage looks like, and we were able to download all the necessary software to ensure that our webpage is reactive and adaptable.
+<img width="935" alt="Screenshot 2024-08-19 at 11 16 24 PM" src="https://github.com/user-attachments/assets/5eda9ba5-fc0e-442b-bf88-88253621f4e9">
+
+
+### SSH Key Configuration
+- To manage the public webpage, we created a new master key which we will store on our computers and may use to ssh into the public webpage. This picture shows a successful ssh into the public ubuntu server
+<img width="423" alt="Screenshot 2024-08-19 at 11 20 09 PM" src="https://github.com/user-attachments/assets/98ea0fe5-046c-4a77-a01a-228b620bc102">
+
+### Network Configuration: Creation of VPC & Subnets
+- We set up a VPC to house all of our subnets and instances related to this project. You can find the details of the VPC configuration below. 
+<img width="1009" alt="Screenshot 2024-08-19 at 11 25 13 PM" src="https://github.com/user-attachments/assets/6762702d-8458-4dc0-b152-7f5da4e64255">
+
+- Within our VPC, we set up two separate subnets - one public and one private - and also created an s3 bucket to hold the company's important documents and information.
+
+- Below you can find a resource map of the different AWS services we utilized. We set up a route from the public internet to our public subnet to ensure that it is accessible from the internet. Similarly, we set up a route from our private subnet to the s3 bucket to ensure that users can input data from the private network into the confidential s3 bucket.
+  - In order to do this we set up an s3 VPC endpoint and added a route from our private subnet targetted at that endpoint so it could access s3 privately
+  - We also set up an internet gateway and ensured that within the route table of our public subnet, there was a route for 0.0.0.0/0 pointing to that Gateway to ensure that it can get to the public internet
+<img width="1217" alt="Screenshot 2024-08-19 at 11 21 06 PM" src="https://github.com/user-attachments/assets/4e826361-4f14-4f4d-b6f4-e701b1e91db7">
+
+
+### Creation of Security Groups
+- In terms of security groups, we set up a security group for the public ubuntu page to ensure that users from anywhere could access the page both on https as well as ssh. We envision a set up where anyone can ssh into the page and download content, but only verified users can actually upload content.
+<img width="1082" alt="Screenshot 2024-08-19 at 11 31 05 PM" src="https://github.com/user-attachments/assets/7c4813d6-7704-47ab-b270-c41c1d91a0e5">
+
+## Instances
+
+
+### IAM and KMS are part of our solution, so we will be implementing them for milestone 4
+
+# Testing
+- In terms of testing, the main things we are looking for are:
+1. Are all the instances up and running?
+We were able to confirm that all of our services were up and running by confirming either "running" or "available" status on the various dashboards across our AWS platform. 
+<img width="1115" alt="Screenshot 2024-08-19 at 11 39 05 PM" src="https://github.com/user-attachments/assets/3756fcd2-38cb-4061-bb64-ab918881c03d">
+<img width="1217" alt="Screenshot 2024-08-19 at 11 21 06 PM" src="https://github.com/user-attachments/assets/139b9a49-105d-45f5-846a-b38f95cdf2f7">
+<img width="1091" alt="Screenshot 2024-08-19 at 11 41 01 PM" src="https://github.com/user-attachments/assets/ad163e8e-c24a-4055-8e9a-68812227ab3b">
+
+2. Are the services communicating with each other?
+Checking communication across our services is probably the most important test of our environment. 
+- In order to fully test this, I started by ssh-ing into our public server and tried to download a file from the s3 bucket. This would test whether the s3 bucket is communicating with the public subnet and also if the public subnet is communicating with the public internet.
+- Next, I sshed into the private subnet and attempted to upload a file into the s3 bucket. This tests whether the private subnet is able to upload files into the s3 bucket.
+- Finally, I attempted to download that file from the  public subnet to ensure that the bucket was being updated in real time.
+3. How could we restrict this communication with the implementation of KMS?
+
