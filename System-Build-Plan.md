@@ -79,6 +79,7 @@ Our initial idea was as follows, but the trajectory of our project has since bee
 ## 3. Private Instance Creation
 ## 4. S3 Bucket Creation
 ## 5. Modification and Implementation of Access Controls and Permissions
+
 ## 6. Networking Configuration:
 * VPC Setup:
   * Create a new VPC to house both public and private subnets
@@ -88,6 +89,7 @@ Our initial idea was as follows, but the trajectory of our project has since bee
     * Create a private subnet that will house sensitive resources such as databases and storage buckets which we want isolated from the public internet access
   * Public subnet:
     * Create a public subnet that will host the web server for employees to interact with from the internet
+
 ## 7. Security Group Configuration:
 * Public subnet:
   * We will create a security group for the redhat instance which allows inbound HTTP/HTTPS traffic and SSH access from a specific IP range (company administrator)
