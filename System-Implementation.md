@@ -30,7 +30,8 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 ## Instances
 
 
-### IAM and KMS are part of our solution, so we will be implementing them for milestone 4
+### Next Steps:
+- For the next part of our project, we will be focusing on restricting access to different bucket items and modifying permissions and policies so that only certain users are able to edit and modify the s3 buckets
 
 # Testing
 - In terms of testing, the main things we are looking for are:
