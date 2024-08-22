@@ -11,6 +11,8 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 - We successfully set up a private instance hosted on our private subnet through which we can upload documents to the s3 bucket.
 - To ensure administrative access only, we made sure only one IP could ssh into the instance and did not create a publicly accessible IP address for the instance.
 <img width="1208" alt="Screenshot 2024-08-21 at 9 30 46 PM" src="https://github.com/user-attachments/assets/7ee4c4f5-a0e1-4724-a40d-adc0ade1babc">
+- In order to access our private instance through ssh, we created a third instance to serve as our Bastion Host. This server is hosted on the public subnet of our VPC and has a publicly available IP address and allows us to access our private instance since we can only access it from within the VPC network.
+<img width="1239" alt="Screenshot 2024-08-21 at 10 19 29 PM" src="https://github.com/user-attachments/assets/68c9e5ad-484e-49a8-a448-ca0b34241f8e">
 
 ### SSH Key Configuration
 - To manage the public webpage, we created a new master key which we will store on our computers and may use to ssh into the public webpage. This picture shows a successful ssh into the public ubuntu server
