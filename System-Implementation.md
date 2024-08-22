@@ -37,12 +37,6 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 - In terms of security groups, we set up a security group for the public ubuntu webpage to ensure that users from anywhere could access the page both on https as well as ssh. We envision a set up where anyone can ssh into the page and download content, but users may not actually upload documents to the s3 bucket through this public instance.
 <img width="1082" alt="Screenshot 2024-08-19 at 11 31 05 PM" src="https://github.com/user-attachments/assets/7c4813d6-7704-47ab-b270-c41c1d91a0e5">
 
-## Instances
-
-
-### Next Steps:
-- For the next part of our project, we will be focusing on restricting access to different bucket items and modifying permissions and policies so that only certain users are able to edit and modify the s3 buckets
-
 # Testing
 - In terms of testing, the main things we are looking for are:
 1. Are all the instances up and running?
@@ -57,7 +51,13 @@ Checking communication across our services is probably the most important test o
   - This image shows me successfully accessing the first test image through the public webpage. 
 <img width="1512" alt="Screenshot 2024-08-21 at 9 25 51 PM" src="https://github.com/user-attachments/assets/93a57fb0-ab39-4020-af85-e244a09adff9">
 
-- Next, I sshed into the private subnet and attempted to dowload a file into the s3 bucket. This tests whether the private subnet is able to communicate with the s3 bucket.
-- Finally, I attempted to download that file from the  public subnet to ensure that the bucket was being updated in real time.
-3. How could we restrict this communication with the implementation of KMS?
+- Next, I attempted to download a file from the s3 bucket onto my local computer, which was successful.
+<img width="770" alt="Screenshot 2024-08-21 at 10 11 39 PM" src="https://github.com/user-attachments/assets/5f813d99-0e84-4d8b-9c14-ca26cfec1e03">
+
+- Finally, I attempted to upload a file from my local computer into the s3 bucket, which was also successful.
+<img width="771" alt="Screenshot 2024-08-21 at 10 11 46 PM" src="https://github.com/user-attachments/assets/8c76ae70-a7a2-49ed-b7a7-7d4e2aee3900">
+- Our tests confirmed that our s3 bucket is publicly accessible by all parties. 
+
+### Next Steps:
+- For the next part of our project, we will be focusing on restricting access to different bucket items and modifying permissions and policies so that only certain users are able to edit and modify the s3 buckets
 
