@@ -1,6 +1,6 @@
 The following page will lay out our detailed plan for how we will set up a cloud computing environment that highlights the use of the AWS Key Management Service in securing and encrypting data across various AWS services
 
-### Our initial idea was as follows, but the trajectory of our project has since been modified after consulting with TAs and the professor
+Our initial idea was as follows, but the trajectory of our project has since been modified after consulting with TAs and the professor
 
 ## 1. AMI Template Configuration:
 * We will use template Red Hat AMI to host EC2 web server
