@@ -79,3 +79,27 @@ Our initial idea was as follows, but the trajectory of our project has since bee
 ## 3. Private Instance Creation
 ## 4. S3 Bucket Creation
 ## 5. Modification and Implementation of Access Controls and Permissions
+## 6. Networking Configuration:
+* VPC Setup:
+  * Create a new VPC to house both public and private subnets
+  * We'll choose a CIDR block with enough IPs yo accommodate our required resources, probably '.../16'
+* Subnet Setup:
+  * Private subnet:
+    * Create a private subnet that will house sensitive resources such as databases and storage buckets which we want isolated from the public internet access
+  * Public subnet:
+    * Create a public subnet that will host the web server for employees to interact with from the internet
+## 7. Security Group Configuration:
+* Public subnet:
+  * We will create a security group for the redhat instance which allows inbound HTTP/HTTPS traffic and SSH access from a specific IP range (company administrator)
+  * Inbound:
+    * Allow all inbound traffic on port 80 & 443
+    * Restrict inbound traffic on port 22 to specific IP range
+  * Outbound:
+    * Allow all outbound traffic to ensure that we are constantly updating the webpage and transmitting the calls to our other services
+* Private subnet: 
+  * For resources such as the RDS and S3 buckets, we will restrict outbound and inbound traffic to only the EC2 instance and other services inside our VPC and users from specific IAM roles
+  * Inbound:
+    * Restrict to allow only the EC2 instance to connect from the public subnet on the appropriate port
+  * Outbound:
+    * Allow outbound traffic to the internet for updates if required
+    * Maybe create a VPC endpoint for S3 bucket to make sure traffic is contained within our AWS network
