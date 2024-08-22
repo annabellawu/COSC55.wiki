@@ -36,6 +36,9 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 ### Creation of Security Groups
 - In terms of security groups, we set up a security group for the public ubuntu webpage to ensure that users from anywhere could access the page both on https as well as ssh. We envision a set up where anyone can ssh into the page and download content, but users may not actually upload documents to the s3 bucket through this public instance.
 <img width="1082" alt="Screenshot 2024-08-19 at 11 31 05 PM" src="https://github.com/user-attachments/assets/7c4813d6-7704-47ab-b270-c41c1d91a0e5">
+- For our private instance, we made a security group allowing ssh access to only one specific IP. This IP corresponds to that of a Bastion host which is a public server hosted on our VPN which allows us to access the private server, since access is restricted to access from within our VPC.
+<img width="1228" alt="Screenshot 2024-08-21 at 10 16 14 PM" src="https://github.com/user-attachments/assets/fbe0e1c1-b807-49e9-9ec6-07dd9a96326b">
+
 
 # Testing
 - In terms of testing, the main things we are looking for are:
@@ -56,8 +59,10 @@ Checking communication across our services is probably the most important test o
 
 - Finally, I attempted to upload a file from my local computer into the s3 bucket, which was also successful.
 <img width="771" alt="Screenshot 2024-08-21 at 10 11 46 PM" src="https://github.com/user-attachments/assets/8c76ae70-a7a2-49ed-b7a7-7d4e2aee3900">
-- Our tests confirmed that our s3 bucket is publicly accessible by all parties. 
+<img width="1165" alt="Screenshot 2024-08-21 at 10 15 06 PM" src="https://github.com/user-attachments/assets/92d0c5af-95b3-4564-856a-a7194bd6e951">
+
+- Our tests confirmed that our s3 bucket is publicly accessible and editable by all parties. 
 
 ### Next Steps:
-- For the next part of our project, we will be focusing on restricting access to different bucket items and modifying permissions and policies so that only certain users are able to edit and modify the s3 buckets
+- For the next part of our project, we will be focusing on restricting access to different bucket items and modifying permissions and policies so that only certain users can edit the s3 buckets
 
