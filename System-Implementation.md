@@ -4,8 +4,8 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 
 ### AMI Template Configuration
 - We were able to successfully set up a public webpage hosted by the ubuntu AMI rather than the redhat one. This is what the public webpage looks like, and we were able to download all the necessary software to ensure that our webpage is reactive and adaptable.
-<img width="935" alt="Screenshot 2024-08-19 at 11 16 24 PM" src="https://github.com/user-attachments/assets/5eda9ba5-fc0e-442b-bf88-88253621f4e9">
-
+- On our webpage we have a clickable link that takes users to the s3 bucket that we set up which contains the information that we are looking to (in the future) restrict access to.
+<img width="1512" alt="Screenshot 2024-08-21 at 9 15 10 PM" src="https://github.com/user-attachments/assets/aa4ff276-d28d-4884-b160-02ce85acf146">
 
 ### SSH Key Configuration
 - To manage the public webpage, we created a new master key which we will store on our computers and may use to ssh into the public webpage. This picture shows a successful ssh into the public ubuntu server
@@ -24,7 +24,7 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 
 
 ### Creation of Security Groups
-- In terms of security groups, we set up a security group for the public ubuntu page to ensure that users from anywhere could access the page both on https as well as ssh. We envision a set up where anyone can ssh into the page and download content, but only verified users can actually upload content.
+- In terms of security groups, we set up a security group for the public ubuntu webpage to ensure that users from anywhere could access the page both on https as well as ssh. We envision a set up where anyone can ssh into the page and download content, but users may not actually upload documents to the s3 bucket through this public instance.
 <img width="1082" alt="Screenshot 2024-08-19 at 11 31 05 PM" src="https://github.com/user-attachments/assets/7c4813d6-7704-47ab-b270-c41c1d91a0e5">
 
 ## Instances
