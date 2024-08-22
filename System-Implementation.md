@@ -7,6 +7,11 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 - On our webpage we have a clickable link that takes users to the s3 bucket that we set up which contains the information that we are looking to (in the future) restrict access to.
 <img width="1512" alt="Screenshot 2024-08-21 at 9 15 10 PM" src="https://github.com/user-attachments/assets/aa4ff276-d28d-4884-b160-02ce85acf146">
 
+### Private Instance Configuration
+- We successfully set up a private instance hosted on our private subnet through which we can upload documents to the s3 bucket.
+- To ensure administrative access only, we made sure only one IP could ssh into the instance and did not create a publicly accessible IP address for the instance.
+<img width="1208" alt="Screenshot 2024-08-21 at 9 30 46 PM" src="https://github.com/user-attachments/assets/7ee4c4f5-a0e1-4724-a40d-adc0ade1babc">
+
 ### SSH Key Configuration
 - To manage the public webpage, we created a new master key which we will store on our computers and may use to ssh into the public webpage. This picture shows a successful ssh into the public ubuntu server
 <img width="423" alt="Screenshot 2024-08-19 at 11 20 09 PM" src="https://github.com/user-attachments/assets/98ea0fe5-046c-4a77-a01a-228b620bc102">
@@ -46,10 +51,13 @@ We were able to confirm that all of our services were up and running by confirmi
 <img width="1217" alt="Screenshot 2024-08-19 at 11 21 06 PM" src="https://github.com/user-attachments/assets/139b9a49-105d-45f5-846a-b38f95cdf2f7">
 <img width="1091" alt="Screenshot 2024-08-19 at 11 41 01 PM" src="https://github.com/user-attachments/assets/ad163e8e-c24a-4055-8e9a-68812227ab3b">
 
-2. Are the services communicating with each other?
+2. Are the services communicating with each other and are we able to access the s3 bucket from our other instances?
 Checking communication across our services is probably the most important test of our environment. 
-- In order to fully test this, I started by ssh-ing into our public server and tried to download a file from the s3 bucket. This would test whether the s3 bucket is communicating with the public subnet and also if the public subnet is communicating with the public internet.
-- Next, I sshed into the private subnet and attempted to upload a file into the s3 bucket. This tests whether the private subnet is able to upload files into the s3 bucket.
+- In order to fully test this, I started by visitng our public webpage and tried to open a file from the s3 bucket. This would test whether the s3 bucket is communicating with the public subnet and also if the public subnet is communicating with the public internet.
+  - This image shows me successfully accessing the first test image through the public webpage. 
+<img width="1512" alt="Screenshot 2024-08-21 at 9 25 51 PM" src="https://github.com/user-attachments/assets/93a57fb0-ab39-4020-af85-e244a09adff9">
+
+- Next, I sshed into the private subnet and attempted to dowload a file into the s3 bucket. This tests whether the private subnet is able to communicate with the s3 bucket.
 - Finally, I attempted to download that file from the  public subnet to ensure that the bucket was being updated in real time.
 3. How could we restrict this communication with the implementation of KMS?
 
