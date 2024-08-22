@@ -11,6 +11,11 @@ Following the plan laid out in Milestone 2: System Build Plan, we will be deploy
 - To manage the public webpage, we created a new master key which we will store on our computers and may use to ssh into the public webpage. This picture shows a successful ssh into the public ubuntu server
 <img width="423" alt="Screenshot 2024-08-19 at 11 20 09 PM" src="https://github.com/user-attachments/assets/98ea0fe5-046c-4a77-a01a-228b620bc102">
 
+### S3 Bucket Configuration
+- To hold important company documents we set up an S3 bucket and added a variety of documents
+- Currently, the bucket is publicly accessible, meaning that anyone can download or upload documents to the bucket, for the next step in our project we will be looking to restrict these actions.
+<img width="827" alt="Screenshot 2024-08-21 at 9 22 58 PM" src="https://github.com/user-attachments/assets/5b7d2023-cfb1-47a7-b27e-a85f3c8e3d0a">
+
 ### Network Configuration: Creation of VPC & Subnets
 - We set up a VPC to house all of our subnets and instances related to this project. You can find the details of the VPC configuration below. 
 <img width="1009" alt="Screenshot 2024-08-19 at 11 25 13 PM" src="https://github.com/user-attachments/assets/6762702d-8458-4dc0-b152-7f5da4e64255">
