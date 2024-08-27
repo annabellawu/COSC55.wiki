@@ -7,7 +7,7 @@ Annabella Wu and Maddy Slater
 Securing and controlling access to data stored in the cloud using AWS S3 Buckets 
 
 
-### Relevant AWS Services to further explore:
+## Relevant AWS Services to further explore:
 - AWS Key Management Service (KMS): https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
 - AWS S3 Buckets: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html
 - AWS CloudHSM: https://docs.aws.amazon.com/cloudhsm/latest/userguide/getting-started.html
