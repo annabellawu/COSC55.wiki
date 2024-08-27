@@ -1,6 +1,7 @@
-## Partners: 
+## Partners 
 Annabella Wu and Maddy Slater
-## Topic: Securing and controlling access to data stored in the cloud using AWS S3 Buckets 
+## Topic
+Securing and controlling access to data stored in the cloud using AWS S3 Buckets 
 
 
 This site will serve as the repository for our project documentation and deliverables.
