@@ -4,7 +4,7 @@
 - [Google Cloud Key ](https://cloud.google.com/kms/docs)
 - [Configuring VPC](https://docs.aws.amazon.com/vpc/latest/userguide/configure-your-vpc.html)
 - [VPC connections](https://docs.aws.amazon.com/vpc/latest/userguide/extend-intro.html)
-- [Using CloudTrail Logs with Amazon S3 Server] (https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging.html)
+- [Using CloudTrail Logs with Amazon S3 Server](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging.html)
 
 ### S3 Bucket
 - [S3 Bucket](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html)
