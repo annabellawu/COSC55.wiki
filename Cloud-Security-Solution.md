@@ -16,13 +16,15 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 ### Enabling object creation & deletion through our private VPC endpoint
 - Next, we granted put and delete permissions to users accessing our s3 bucket through the VPC endpoint we created, ensuring that only requests routed through our private network subnet could sucessfully upload objects to the bucket.
 <img width="320" alt="Screenshot 2024-08-24 at 5 41 04 PM" src="https://github.com/user-attachments/assets/99730744-d4eb-48a3-8cc3-4783fc3f13a8">
+<img width="341" alt="Screenshot 2024-08-27 at 3 25 12 PM" src="https://github.com/user-attachments/assets/99003b08-af35-4689-9917-590ff04b569f">
 
 ### Denying object creation from external sources
 - To future solidify these security measures, we denied these permissions to anyone accessing the bucket though a different route.
 <img width="315" alt="Screenshot 2024-08-24 at 5 42 01 PM" src="https://github.com/user-attachments/assets/a335849b-248d-40c6-bf38-7f677eceae9e">
+<img width="326" alt="Screenshot 2024-08-27 at 3 26 06 PM" src="https://github.com/user-attachments/assets/dd9638d1-b378-4c36-8952-7818bffbf6c9">
 
 ### VPC Endpoint Policies
-
+- Finally, to enforce our access controls at the application level, we added VPC endpoint policies to control which actions would be allowed through this endpoind.
 <img width="582" alt="Screenshot 2024-08-26 at 10 21 23 PM" src="https://github.com/user-attachments/assets/0542d449-0284-4932-8768-d0c7d54eb935">
 
 ### PHP Script
