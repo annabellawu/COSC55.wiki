@@ -6,6 +6,7 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 
 # Solution Implementation
 ## Bucket Settings
+- We started by restricting public access to our bucket to ensure that we could control who was accessing each resource and from where they were accessing it.
 <img width="728" alt="Screenshot 2024-08-24 at 5 38 41 PM" src="https://github.com/user-attachments/assets/f80ae64d-e228-40d9-88c8-9922cd53e667">
 
 ## Bucket Policies
