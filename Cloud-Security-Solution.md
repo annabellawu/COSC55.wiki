@@ -10,15 +10,15 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 
 ## Bucket Policies
 ### Enabling public reading
-
+- We started by allowing all public users to have read access to our website to ensure that anyone could download our content
 <img width="306" alt="Screenshot 2024-08-24 at 5 39 45 PM" src="https://github.com/user-attachments/assets/a99d1028-9fd4-402f-a0fc-2b56c2254ffa">
 
-### Enabling object creation done through our private VPC endpoint
-
+### Enabling object creation & deletion through our private VPC endpoint
+- Next, we granted put and delete permissions to users accessing our s3 bucket through the VPC endpoint we created, ensuring that only requests routed through our private network subnet could sucessfully upload objects to the bucket.
 <img width="320" alt="Screenshot 2024-08-24 at 5 41 04 PM" src="https://github.com/user-attachments/assets/99730744-d4eb-48a3-8cc3-4783fc3f13a8">
 
 ### Denying object creation from external sources
-
+- To future solidify these security measures, we denied these permissions to anyone accessing the bucket though a different route.
 <img width="315" alt="Screenshot 2024-08-24 at 5 42 01 PM" src="https://github.com/user-attachments/assets/a335849b-248d-40c6-bf38-7f677eceae9e">
 
 ### VPC Endpoint Policies
@@ -28,7 +28,14 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 ### PHP Script
 
 ## Results
-
+- Uploading & deleting content through private endpoint
+- Uploading & deleting content through public server
+  - To check the security of our policies, we attempted to upload and delete files from our s3 bucket using the CLI from various public servers. 
+  - As shown below, the actions were denied each time they were attempted.
+<img width="568" alt="Failed upload" src="https://github.com/user-attachments/assets/4edc1022-ebbf-42f7-8064-ea78f8078a2a">
+<img width="568" alt="Failed delete" src="https://github.com/user-attachments/assets/247dd080-ec0d-456c-923d-487d6f62a234">
+<img width="566" alt="permission denied to public bastion host on server" src="https://github.com/user-attachments/assets/9bce9262-b386-42a9-b7ae-262801e30d61">
 
 ## Limitations
 - One major setback we faced during this project was when we realized that our free AWS accounts do not allow us to create and utilize IAM roles. Looking forward, we would like to expand our work by utilizing IAM roles. This would enable us to create policies that allow/restrict uploading and deleting abilities under certain conditions and then assign these policies to different IAM roles we create. This would allow us to assign roles with different permissions to different AWS resources which would help maintain separate duties and permissions within our company.
+- Additionally, we realized that our static-hosted s3 website only serves static content, we could not directly implement a PHP script that would allow us to update the file links automatically when new content was uploaded. 
