@@ -1,6 +1,6 @@
 Welcome to the COSC 55 wiki! This site will detail the research, planning, and implementation of our final project. 
 
-## Table of Contents
+# Table of Contents
 
 1. [Cloud Security Solution](https://github.com/annabellawu/COSC55/wiki/Cloud-Security-Solution)
 2. [Project Overview](https://github.com/annabellawu/COSC55/wiki/Project-Overview)
