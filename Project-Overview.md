@@ -1,10 +1,11 @@
+
+This site will serve as the repository for our project documentation and deliverables.
+
 ## Partners 
 Annabella Wu and Maddy Slater
 ## Topic
 Securing and controlling access to data stored in the cloud using AWS S3 Buckets 
 
-
-This site will serve as the repository for our project documentation and deliverables.
 
 ### Relevant AWS Services to further explore:
 - AWS Key Management Service (KMS): https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
