@@ -22,6 +22,13 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 <img width="315" alt="Screenshot 2024-08-24 at 5 42 01 PM" src="https://github.com/user-attachments/assets/a335849b-248d-40c6-bf38-7f677eceae9e">
 
 ### VPC Endpoint Policies
+
+<img width="582" alt="Screenshot 2024-08-26 at 10 21 23 PM" src="https://github.com/user-attachments/assets/0542d449-0284-4932-8768-d0c7d54eb935">
+
 ### PHP Script
 
 ## Results
+
+
+## Limitations
+- One major setback we faced during this project was when we realized that our free AWS accounts do not allow us to create and utilize IAM roles. Looking forward, we would like to expand our work by utilizing IAM roles. This would enable us to create policies that allow/restrict uploading and deleting abilities under certain conditions and then assign these policies to different IAM roles we create. This would allow us to assign roles with different permissions to different AWS resources which would help maintain separate duties and permissions within our company.
