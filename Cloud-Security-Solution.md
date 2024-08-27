@@ -24,19 +24,24 @@ To fix this issue, we'll restrict bucket access so that only authorized users ca
 <img width="326" alt="Screenshot 2024-08-27 at 3 26 06 PM" src="https://github.com/user-attachments/assets/dd9638d1-b378-4c36-8952-7818bffbf6c9">
 
 ### VPC Endpoint Policies
-- Finally, to enforce our access controls at the application level, we added VPC endpoint policies to control which actions would be allowed through this endpoind.
+- Finally, to enforce our access controls at the application level, we added VPC endpoint policies to control which actions would be allowed through this endpoint.
 <img width="582" alt="Screenshot 2024-08-26 at 10 21 23 PM" src="https://github.com/user-attachments/assets/0542d449-0284-4932-8768-d0c7d54eb935">
 
-### PHP Script
-
 ## Results
-- Uploading & deleting content through private endpoint
-- Uploading & deleting content through public server
-  - To check the security of our policies, we attempted to upload and delete files from our s3 bucket using the CLI from various public servers. 
+- Uploading & deleting content through a private endpoint
+  - After changing permissions, we were able to successfully upload content to our s3 bucket through our private ubuntu instance.
+    <img width="570" alt="Successful upload" src="https://github.com/user-attachments/assets/4327c0ad-43c3-4871-ba9b-d339742ef280">
+    <img width="1166" alt="updated bucket" src="https://github.com/user-attachments/assets/f7d40bdb-57b1-462b-a4d5-c670a52fbb9e">
+  - We were also able to delete content through this same private instance.
+    <img width="513" alt="successful deletion" src="https://github.com/user-attachments/assets/e215822d-86cc-4ef7-ba0f-f1d3f27635bd">
+- Uploading & deleting content through a public server
+  - To check the security of our policies, we attempted to upload and delete files from our s3 bucket using CLI from various public servers. 
   - As shown below, the actions were denied each time they were attempted.
 <img width="568" alt="Failed upload" src="https://github.com/user-attachments/assets/4edc1022-ebbf-42f7-8064-ea78f8078a2a">
 <img width="568" alt="Failed delete" src="https://github.com/user-attachments/assets/247dd080-ec0d-456c-923d-487d6f62a234">
 <img width="566" alt="permission denied to public bastion host on server" src="https://github.com/user-attachments/assets/9bce9262-b386-42a9-b7ae-262801e30d61">
+- However, we were able to successfully download content onto our own computers, showing that the read permissions are working.
+<img width="571" alt="successful dowload" src="https://github.com/user-attachments/assets/705536cd-6dfd-44a4-8b68-62108cd5cca9">
 
 ## Limitations
 - One major setback we faced during this project was when we realized that our free AWS accounts do not allow us to create and utilize IAM roles. Looking forward, we would like to expand our work by utilizing IAM roles. This would enable us to create policies that allow/restrict uploading and deleting abilities under certain conditions and then assign these policies to different IAM roles we create. This would allow us to assign roles with different permissions to different AWS resources which would help maintain separate duties and permissions within our company.
