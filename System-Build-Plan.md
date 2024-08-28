@@ -75,11 +75,27 @@ Our initial idea was as follows, but the trajectory of our project has since bee
 # Our new plan
 
 ## 1. Public Instance Creation 
+* We will use an Ubuntu AMI due to its usability and efficiency
+  * The instance will be deployed in the public subnet of our VPC, which is configured to have internet access via an internet gateway.
+  * A security group will be created to allow inbound HTTP/HTTPS traffic on ports 80 and 443, as well as SSH access on port 22. This ensures that the webpage is accessible to users and can be managed remotely.
+  * Hosting the public instance in a public subnet allows it to be accessible from anywhere on the internet, which is necessary for users to view the webpage. 
 ## 2. HTML Website Configuration
+* Apache will be installed on the public instance for use in the HTML files
+  * The webpage will include a clickable link that directs users to the S3 bucket. This link will eventually be subject to access controls as the project evolves.
+  * A basic HTML webpage will be created, with design elements like links
 ## 3. Private Instance Creation
+* We will use Ubuntu AMI within a private subnet of the same VPC
+  * This instance will handle sensitive operations, such as uploading documents to the S3 bucket, and will be accessible only via a Bastion host.
+  * Deploying the instance in a private subnet ensures that it is isolated from the public internet, reducing the risk of unauthorized access.
+  * Restricting SSH access increases security by ensuring that only authorized users within the VPC can manage the instance.
 ## 4. S3 Bucket Creation
+* S3 bucket will be created to store important company documents. Initially, this bucket will be publicly accessible, but access controls will be implemented in subsequent phases.
+  * Bucket will be configured to allow public access for testing purposes, with future plans to restrict access.
+  * Documents will be uploaded to the bucket to simulate real-world use cases.
+  * S3 bucket’s accessibility will be tested to ensure that documents can be uploaded as expected
 ## 5. Modification and Implementation of Access Controls and Permissions
-
+* Access controls and permissions will be established to secure the cloud environment. This includes restricting access to the S3 bucket, ensuring that only authorized users can manage the instances, and securing the Bastion host.
+  * this will primarily be done through bucket policies, as our student accounts restrict the usage of IAM roles. 
 ## 6. Networking Configuration:
 * VPC Setup:
   * Create a new VPC to house both public and private subnets
