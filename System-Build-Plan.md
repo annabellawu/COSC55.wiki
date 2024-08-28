@@ -72,7 +72,7 @@ Our initial idea was as follows, but the trajectory of our project has since bee
 
 ![COSC 55_ Milestone 2](https://github.com/user-attachments/assets/cd156eb6-7ca5-40b8-8409-a56d4ea13c66)
 
-## Our new plan
+# Our new plan
 
 ## 1. Public Instance Creation 
 ## 2. HTML Website Configuration
